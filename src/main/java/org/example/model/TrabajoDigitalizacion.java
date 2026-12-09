@@ -4,25 +4,41 @@ public abstract class TrabajoDigitalizacion {
     private final static String RECIBIDO = "Recibido";
     private final static String DIGITALIZANDO = "Digitalizando";
     private final static String LISTO = "Listo para entrega";
+    private final static String FORMATO_CODIGO = "DIG-\\d{4}";
     private final static int PRECIO_MINIMO = 3000;
     private final static int PRECIO_MAXIMO = 50000;
     private final static int DESCRIPCION_MINIMO = 5;
     private final static int DESCRIPCION_MAXIMO = 120;
 
+
+    private String codigo;
     private String descripcion;
     private int tarifaBase;
     private EstadoDigitalizacion estado;
     private Cliente cliente;
 
-    public TrabajoDigitalizacion(String descripcion, int tarifaBase, Cliente cliente) {
-        this(descripcion,tarifaBase,EstadoDigitalizacion.inicial(),cliente);
+    public TrabajoDigitalizacion(String codigo, String descripcion, int tarifaBase, Cliente cliente) {
+        this(codigo,descripcion,tarifaBase,EstadoDigitalizacion.inicial(),cliente);
     }
 
-    public TrabajoDigitalizacion(String descripcion, int tarifaBase, EstadoDigitalizacion estado, Cliente cliente) {
+
+    public TrabajoDigitalizacion(String codigo, String descripcion, int tarifaBase, EstadoDigitalizacion estado, Cliente cliente) {
+        setCodigo(codigo);
         setDescripcion(descripcion);
         setTarifaBase(tarifaBase);
         setEstado(estado);
         setCliente(cliente);
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        if (codigo == null || !codigo.trim().toUpperCase().matches(FORMATO_CODIGO)) {
+            throw new IllegalArgumentException("El código debe tener el formato DIG-0000 (ej: DG-1234).");
+        }
+        this.codigo = codigo.trim().toUpperCase();
     }
 
     public String getDescripcion() {
@@ -77,4 +93,6 @@ public abstract class TrabajoDigitalizacion {
         }
         this.cliente = cliente;
     }
+
+    public abstract String getTipo();
 }
