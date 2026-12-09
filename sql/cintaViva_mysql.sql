@@ -1,35 +1,55 @@
--- 1. Tabla de Clientes (C4)
-CREATE TABLE cliente (
-                         rut VARCHAR(12) PRIMARY KEY,
-                         nombre VARCHAR(60) NOT NULL,
-                         correo VARCHAR(100) NOT NULL
-);
+CREATE DATABASE IF NOT EXISTS cintaviva_db
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
 
--- 2. Tabla de Trabajos de Digitalización (C1, C5, C6)
-CREATE TABLE trabajo_digitalizacion (
-                                        id VARCHAR(10) PRIMARY KEY,
-                                        tipo_trabajo VARCHAR(20) NOT NULL, -- 'VIDEO' o 'FOTO'
-                                        descripcion VARCHAR(120) NOT NULL,
-                                        tarifa_base INT NOT NULL CHECK (tarifa_base BETWEEN 3000 AND 50000),
-                                        estado VARCHAR(25) NOT NULL DEFAULT 'RECIBIDO',
-                                        rut_cliente VARCHAR(12) NOT NULL,
+USE cintaviva_db;
 
-    -- Campos exclusivos de DigitalizacionVideo (NULL si es foto)
-                                        formato_cinta VARCHAR(15) NULL,    -- 'VHS', 'MINIDV', 'HI8'
-                                        duracion_minutos INT NULL CHECK (duracion_minutos BETWEEN 5 AND 240),
+-- 1. Tabla Cliente
+CREATE TABLE IF NOT EXISTS cliente (
+                                       rut VARCHAR(10) PRIMARY KEY,
+    nombre VARCHAR(60) NOT NULL,
+    correo VARCHAR(80) NOT NULL
+    );
 
-    -- Campos exclusivos de EscaneoFotografico (NULL si es video)
-                                        soporte_foto VARCHAR(20) NULL,     -- 'PAPEL', 'NEGATIVO', 'DIAPOSITIVA'
-                                        cantidad_fotos INT NULL CHECK (cantidad_fotos BETWEEN 1 AND 200),
+-- 2. Tabla Padre: TrabajoDigitalizacion
+CREATE TABLE IF NOT EXISTS trabajo_digitalizacion (
+                                                      codigo VARCHAR(8) PRIMARY KEY,
+    tipo VARCHAR(25) NOT NULL,
+    descripcion VARCHAR(120) NOT NULL,
+    tarifa_base INT NOT NULL CHECK (tarifa_base BETWEEN 3000 AND 50000),
+    estado VARCHAR(20) NOT NULL DEFAULT 'RECIBIDO',
+    rut_cliente VARCHAR(10) NOT NULL,
 
-                                        CONSTRAINT fk_trabajo_cliente
-                                            FOREIGN KEY (rut_cliente) REFERENCES cliente(rut)
-                                                ON UPDATE CASCADE
-                                                ON DELETE RESTRICT,
+    CONSTRAINT fk_trabajo_cliente
+    FOREIGN KEY (rut_cliente) REFERENCES cliente(rut)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT,
 
-                                        CONSTRAINT chk_tipo_trabajo
-                                            CHECK (tipo_trabajo IN ('VIDEO', 'FOTO')),
+    CONSTRAINT chk_tipo
+    CHECK (tipo IN ('DIGITALIZACION DE VIDEO', 'ESCANEO FOTOGRAFICO')),
 
-                                        CONSTRAINT chk_estado
-                                            CHECK (estado IN ('RECIBIDO', 'DIGITALIZANDO', 'LISTO_PARA_ENTREGA'))
-);
+    CONSTRAINT chk_estado
+    CHECK (estado IN ('RECIBIDO', 'DIGITALIZANDO', 'LISTO'))
+    );
+
+-- 3. Tabla Hija: DigitalizacionVideo
+CREATE TABLE IF NOT EXISTS digitalizacion_video (
+                                                    codigo VARCHAR(8) PRIMARY KEY,
+    formato VARCHAR(10) NOT NULL CHECK (formato IN ('VHS', 'MINIDV', 'HI8')),
+    duracion INT NOT NULL CHECK (duracion BETWEEN 5 AND 240),
+
+    CONSTRAINT fk_video_trabajo
+    FOREIGN KEY (codigo) REFERENCES trabajo_digitalizacion(codigo)
+    ON DELETE CASCADE
+    );
+
+-- 4. Tabla Hija: EscaneoFotografico
+CREATE TABLE IF NOT EXISTS escaneo_fotografico (
+                                                   codigo VARCHAR(8) PRIMARY KEY,
+    soporte VARCHAR(15) NOT NULL CHECK (soporte IN ('PAPEL', 'NEGATIVO', 'DIAPOSITIVA')),
+    cantidad_fotos INT NOT NULL CHECK (cantidad_fotos BETWEEN 1 AND 200),
+
+    CONSTRAINT fk_escaneo_trabajo
+    FOREIGN KEY (codigo) REFERENCES trabajo_digitalizacion(codigo)
+    ON DELETE CASCADE
+    );

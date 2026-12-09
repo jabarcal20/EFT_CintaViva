@@ -1,14 +1,11 @@
 package org.example.model;
 
-public abstract class TrabajoDigitalizacion {
-    private final static String RECIBIDO = "Recibido";
-    private final static String DIGITALIZANDO = "Digitalizando";
-    private final static String LISTO = "Listo para entrega";
-    private final static String FORMATO_CODIGO = "DIG-\\d{4}";
-    private final static int PRECIO_MINIMO = 3000;
-    private final static int PRECIO_MAXIMO = 50000;
-    private final static int DESCRIPCION_MINIMO = 5;
-    private final static int DESCRIPCION_MAXIMO = 120;
+public abstract class TrabajoDigitalizacion implements EntregableDigital{
+    public final static String FORMATO_CODIGO = "DIG-\\d{4}";
+    public final static int PRECIO_MINIMO = 3000;
+    public final static int PRECIO_MAXIMO = 50000;
+    public final static int DESCRIPCION_MINIMO = 5;
+    public final static int DESCRIPCION_MAXIMO = 120;
 
 
     private String codigo;
@@ -36,7 +33,7 @@ public abstract class TrabajoDigitalizacion {
 
     public void setCodigo(String codigo) {
         if (codigo == null || !codigo.trim().toUpperCase().matches(FORMATO_CODIGO)) {
-            throw new IllegalArgumentException("El código debe tener el formato DIG-0000 (ej: DG-1234).");
+            throw new ValidacionException("codigo","El código debe tener el formato DIG-0000 (ej: DIG-1234).");
         }
         this.codigo = codigo.trim().toUpperCase();
     }
@@ -47,7 +44,7 @@ public abstract class TrabajoDigitalizacion {
 
     public void setDescripcion(String descripcion) {
         if (descripcion == null || descripcion.isBlank()) {
-            throw new ValidacionException("descripcion", "La descripcion es obligatorio.");
+            throw new ValidacionException("descripcion", "La descripcion es obligatoria.");
         }
         if (descripcion.trim().length() > DESCRIPCION_MAXIMO) {
             throw new ValidacionException("descripcion",
@@ -93,6 +90,8 @@ public abstract class TrabajoDigitalizacion {
         }
         this.cliente = cliente;
     }
+
+    public abstract int calcularPrecio();
 
     public abstract String getTipo();
 }
