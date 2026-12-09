@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="750.0" prefWidth="789.0" spacing="8" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.MainController">
+
+    <TextField fx:id="txtCodigo" promptText="Código (DIG-0001)" />
+    <TextField fx:id="txtDescripcion" promptText="Descripción" />
+    <TextField fx:id="txtTarifa" promptText="Tarifa base" />
+    <TextField fx:id="txtRut" promptText="RUT (12345678-9)" />
+    <TextField fx:id="txtNombre" promptText="Nombre cliente" />
+    <TextField fx:id="txtCorreo" promptText="Correo" />
+    <ComboBox fx:id="cmbTipo" promptText="Tipo" />
+    <ComboBox fx:id="cmbDetalle" promptText="Formato / Soporte" />
+    <TextField fx:id="txtCantidad" promptText="Minutos o cantidad de fotos" />
+    <Button onAction="#onGuardar" text="Guardar" />
+    <Label fx:id="lblMensaje" />
+
+    <TableView fx:id="tabla" prefHeight="402.0" prefWidth="824.0">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" />
+            <TableColumn fx:id="colTipo" text="Tipo" />
+            <TableColumn fx:id="colPrecio" text="Precio final" />
+        </columns>
+    </TableView>
+</VBox>
