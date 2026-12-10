@@ -1,24 +1,14 @@
 package org.example.dao;
 
-import org.example.model.EstadoDigitalizacion;
 import org.example.model.TrabajoDigitalizacion;
 import java.util.List;
 
 public interface TrabajoDigitalizacionDAO {
+    List<TrabajoDigitalizacion> listar() throws PersistenciaException;
 
-    void insertar(TrabajoDigitalizacion trabajo);
+    void insertar(TrabajoDigitalizacion trabajo) throws PersistenciaException;
 
-    List<TrabajoDigitalizacion> listarTodos();
+    void actualizar(TrabajoDigitalizacion trabajo) throws PersistenciaException;
 
-    TrabajoDigitalizacion buscarPorCodigo(String codigo);
-
-    void actualizarEstado(String codigo, EstadoDigitalizacion nuevoEstado);
-
-    void eliminar(String codigo);
-
-    int contarPorCliente(String rutCliente);
-
-    int contarActivosPorTipo(String tipo);
-
-    String obtenerUltimoCodigo();
+    void eliminar(String codigo) throws PersistenciaException;
 }

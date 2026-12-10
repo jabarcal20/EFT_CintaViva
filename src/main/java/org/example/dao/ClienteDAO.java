@@ -5,13 +5,13 @@ import java.util.List;
 
 public interface ClienteDAO {
 
-    void insertar(Cliente cliente);
+    List<Cliente> listar() throws PersistenciaException;
 
-    Cliente buscarPorRut(String rut);
+    Cliente buscarPorRut(String rut) throws PersistenciaException;
 
-    List<Cliente> listarTodos();
+    void insertar(Cliente cliente) throws PersistenciaException;
 
-    void actualizar(Cliente cliente);
+    void actualizar(Cliente cliente) throws PersistenciaException;
 
-    void eliminar(String rut);
+    void eliminar(String rut) throws PersistenciaException;
 }
