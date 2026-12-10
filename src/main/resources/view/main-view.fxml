@@ -3,7 +3,14 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox prefHeight="750.0" prefWidth="789.0" spacing="8" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.MainController">
+<VBox prefHeight="750.0" prefWidth="824.0" spacing="8" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.MainController">
+
+    <HBox spacing="12">
+        <Label fx:id="lblTotalTrabajos" text="Trabajos: 0" />
+        <Label fx:id="lblCupoVideos" text="Videos activos: 0/10" />
+        <Label fx:id="lblCupoEscaneos" text="Escaneos activos: 0/15" />
+        <Label fx:id="lblTotalIngresos" text="Total CLP: $0" />
+    </HBox>
 
     <TextField fx:id="txtCodigo" promptText="Código (DIG-0001)" />
     <TextField fx:id="txtDescripcion" promptText="Descripción" />
@@ -14,14 +21,26 @@
     <ComboBox fx:id="cmbTipo" promptText="Tipo" />
     <ComboBox fx:id="cmbDetalle" promptText="Formato / Soporte" />
     <TextField fx:id="txtCantidad" promptText="Minutos o cantidad de fotos" />
-    <Button onAction="#onGuardar" text="Guardar" />
+
+    <HBox spacing="8">
+        <Button onAction="#onGuardar" text="Guardar" />
+        <Button onAction="#onBuscarClientePorRut" text="Buscar Cliente" />
+        <Button onAction="#onAvanzarEstado" text="Avanzar Estado" />
+        <Button onAction="#onVerEtiqueta" text="Ver Etiqueta" />
+        <Button onAction="#onEliminar" text="Eliminar" />
+    </HBox>
+
     <Label fx:id="lblMensaje" />
 
-    <TableView fx:id="tabla" prefHeight="402.0" prefWidth="824.0">
+    <TableView fx:id="tabla" prefHeight="360.0" prefWidth="824.0" VBox.vgrow="ALWAYS">
         <columns>
             <TableColumn fx:id="colCodigo" text="Código" />
             <TableColumn fx:id="colTipo" text="Tipo" />
+            <TableColumn fx:id="colCliente" text="Cliente" />
+            <TableColumn fx:id="colDetalle" text="Detalle" />
+            <TableColumn fx:id="colPeso" text="Peso Est." />
             <TableColumn fx:id="colPrecio" text="Precio final" />
+            <TableColumn fx:id="colEstado" text="Estado" />
         </columns>
     </TableView>
 </VBox>

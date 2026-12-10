@@ -15,12 +15,11 @@ public enum EstadoDigitalizacion {
         return etiqueta;
     }
 
-    /** El estado con el que se registra todo trabajo de digitalizacion nuevo. */
     public static EstadoDigitalizacion inicial() {
         return values()[0];
     }
 
-    /** Indica si existe un estado posterior a este. */
+    // indica si existe un estado siguiente
     public boolean tieneSiguiente() {
         return ordinal() < values().length - 1;
     }

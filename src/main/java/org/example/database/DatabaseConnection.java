@@ -8,10 +8,10 @@ public class DatabaseConnection {
 
     private static final String URL = "jdbc:mysql://localhost:3306/cintaviva_db?useSSL=false&serverTimezone=America/Santiago";
     private static final String USER = "root";
-    private static final String PASSWORD = "root"; // Cambia por tu clave de MySQL si tienes
+    private static final String PASSWORD = "root";
 
     private DatabaseConnection() {
-        // Evita instanciar la clase utilitaria
+        // clase de utilidad
     }
 
     public static Connection getConnection() throws SQLException {
@@ -24,6 +24,15 @@ public class DatabaseConnection {
             } catch (SQLException e) {
                 System.err.println("No se pudo cerrar la conexión: " + e.getMessage());
             }
+        }
+    }
+
+    public static boolean probarConexion() {
+        try (Connection conexion = getConnection()) {
+            return conexion.isValid(2);
+        } catch (SQLException e) {
+            System.err.println("Sin conexión a MySQL: " + e.getMessage());
+            return false;
         }
     }
 }

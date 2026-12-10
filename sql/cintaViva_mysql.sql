@@ -4,14 +4,14 @@ CREATE DATABASE IF NOT EXISTS cintaviva_db
 
 USE cintaviva_db;
 
--- 1. Tabla Cliente
+-- 1. tabla Cliente
 CREATE TABLE IF NOT EXISTS cliente (
                                        rut VARCHAR(10) PRIMARY KEY,
     nombre VARCHAR(60) NOT NULL,
     correo VARCHAR(80) NOT NULL
     );
 
--- 2. Tabla Padre: TrabajoDigitalizacion
+-- 2. tabla clase padre: TrabajoDigitalizacion
 CREATE TABLE IF NOT EXISTS trabajo_digitalizacion (
                                                       codigo VARCHAR(8) PRIMARY KEY,
     tipo VARCHAR(25) NOT NULL,
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS trabajo_digitalizacion (
     CHECK (estado IN ('RECIBIDO', 'DIGITALIZANDO', 'LISTO'))
     );
 
--- 3. Tabla Hija: DigitalizacionVideo
+-- 3. tabla clase hija: DigitalizacionVideo
 CREATE TABLE IF NOT EXISTS digitalizacion_video (
                                                     codigo VARCHAR(8) PRIMARY KEY,
     formato VARCHAR(10) NOT NULL CHECK (formato IN ('VHS', 'MINIDV', 'HI8')),
@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS digitalizacion_video (
     ON DELETE CASCADE
     );
 
--- 4. Tabla Hija: EscaneoFotografico
+-- 4. tabla clase hija: EscaneoFotografico
 CREATE TABLE IF NOT EXISTS escaneo_fotografico (
                                                    codigo VARCHAR(8) PRIMARY KEY,
     soporte VARCHAR(15) NOT NULL CHECK (soporte IN ('PAPEL', 'NEGATIVO', 'DIAPOSITIVA')),

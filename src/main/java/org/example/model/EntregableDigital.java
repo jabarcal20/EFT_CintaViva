@@ -2,9 +2,9 @@ package org.example.model;
 
 public interface EntregableDigital {
 
-    /** Calcula el peso aproximado del archivo o carpeta digital resultante en megabytes. */
+    // calcula peso estimado en MB
     double calcularPesoEstimadoMB();
 
-    /** Genera una etiqueta descriptiva para identificar el entregable al cliente. */
+    // genera una etiqueta con todos los detalles para mostrar al cliente
     String generarEtiquetaEntrega();
 }
