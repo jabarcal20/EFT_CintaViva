@@ -44,6 +44,7 @@ public class MainController {
         colTipo.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getTipo()));
         colPrecio.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>("$" + c.getValue().calcularPrecio()));
         tabla.setItems(lista);
+        configurarColumnasOpcionales();
     }
 
     public void inicializarDatos(CintaVivaRepository repositorio) {
