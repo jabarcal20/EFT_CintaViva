@@ -23,11 +23,12 @@
     <TextField fx:id="txtCantidad" promptText="Minutos o cantidad de fotos" />
 
     <HBox spacing="8">
-        <Button onAction="#onGuardar" text="Guardar" />
-        <Button onAction="#onBuscarClientePorRut" text="Buscar Cliente" />
-        <Button onAction="#onAvanzarEstado" text="Avanzar Estado" />
-        <Button onAction="#onVerEtiqueta" text="Ver Etiqueta" />
-        <Button onAction="#onEliminar" text="Eliminar" />
+        <Button onAction="#onGuardar" text="Guardar"/>
+        <Button onAction="#onLimpiar" text="Limpiar"/>
+        <Button onAction="#onBuscarClientePorRut" text="Buscar Cliente"/>
+        <Button onAction="#onAvanzarEstado" text="Avanzar Estado"/>
+        <Button onAction="#onVerEtiqueta" text="Ver Etiqueta"/>
+        <Button onAction="#onEliminar" styleClass="boton-peligro" text="Eliminar"/>
     </HBox>
 
     <Label fx:id="lblMensaje" />
