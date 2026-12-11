@@ -54,6 +54,9 @@ public class MainController {
     @FXML
     private void onGuardar() {
         try {
+            if (cmbTipo.getValue() == null) {
+                throw new ValidacionException("tipo", "Debes elegir el tipo de trabajo.");
+            }
             Cliente cliente = new Cliente(txtRut.getText(), txtNombre.getText(), txtCorreo.getText());
             int tarifa = Integer.parseInt(txtTarifa.getText().trim());
             int cantidad = Integer.parseInt(txtCantidad.getText().trim());
