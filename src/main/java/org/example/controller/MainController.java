@@ -77,7 +77,18 @@ public class MainController {
             lblMensaje.setText("La tarifa y la cantidad deben ser números.");
         }
     }
-
+    @FXML
+    private void onLimpiar() {
+        txtDescripcion.clear();
+        txtTarifa.clear();
+        txtRut.clear();
+        txtNombre.clear();
+        txtCorreo.clear();
+        txtCantidad.clear();
+        cmbTipo.setValue(null);
+        cmbDetalle.setValue(null);
+        lblMensaje.setText("");
+    }
     @FXML
     private void onAvanzarEstado() {
         TrabajoDigitalizacion seleccionado = tabla.getSelectionModel().getSelectedItem();
