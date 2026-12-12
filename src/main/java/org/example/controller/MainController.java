@@ -3,6 +3,7 @@ package org.example.controller;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import org.example.dao.PersistenciaException;
@@ -16,6 +17,7 @@ import java.util.Optional;
 public class MainController {
 
     @FXML private TextField txtCodigo, txtDescripcion, txtTarifa, txtRut, txtNombre, txtCorreo, txtCantidad;
+    @FXML private TextField txtBuscar;
     @FXML private ComboBox<String> cmbTipo, cmbDetalle;
     @FXML private Label lblMensaje;
     @FXML private TableView<TrabajoDigitalizacion> tabla;
@@ -25,6 +27,7 @@ public class MainController {
     @FXML private Label lblTotalTrabajos, lblCupoVideos, lblCupoEscaneos, lblTotalIngresos;
 
     private final ObservableList<TrabajoDigitalizacion> lista = FXCollections.observableArrayList();
+    private final FilteredList<TrabajoDigitalizacion> listaFiltrada = new FilteredList<>(lista, p -> true);
     private final NumberFormat formatoCLP = NumberFormat.getIntegerInstance(new Locale("es", "CL"));
     private CintaVivaRepository repositorio;
 
@@ -42,7 +45,7 @@ public class MainController {
 
         colCodigo.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getCodigo()));
         colTipo.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getTipo()));
-        colPrecio.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>("$" + c.getValue().calcularPrecio()));
+        colPrecio.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>("$" + repositorio.calcularPrecioFinal(c.getValue(), lista)));
         tabla.setItems(listaFiltrada);
         txtBuscar.textProperty().addListener((obs, antes, texto) -> filtrarTabla(texto));
         configurarColumnasOpcionales();
@@ -162,29 +165,16 @@ public class MainController {
         }
 
         int totalFinal = repositorio.calcularPrecioFinal(seleccionado, lista);
+        boolean tieneDescuento = repositorio.aplicaDescuento(seleccionado.getCliente().getRut(), lista);
+        String textoDescuento = tieneDescuento ? "\nSe ha aplicado 10% de descuento por tener 3 o mas trabajos." : "";
+
         Alert info = new Alert(Alert.AlertType.INFORMATION);
         info.setTitle("Etiqueta de Entrega Digital");
         info.setHeaderText("Entregable · " + seleccionado.getCodigo());
         info.setContentText(seleccionado.generarEtiquetaEntrega()
                 + "\nPeso estimado: " + String.format(Locale.US, "%.1f MB", seleccionado.calcularPesoEstimadoMB())
-                + "\nTotal a pagar: $" + formatoCLP.format(totalFinal) + " CLP");
+                + "\nTotal a pagar: $" + formatoCLP.format(totalFinal) + " CLP" + textoDescuento);
         info.showAndWait();
-    }
-
-    @FXML
-    private void onBuscarClientePorRut() {
-        try {
-            Cliente encontrado = repositorio.buscarClientePorRut(txtRut.getText());
-            if (encontrado != null) {
-                txtNombre.setText(encontrado.getNombre());
-                txtCorreo.setText(encontrado.getCorreo());
-                mostrarExito("Cliente encontrado: " + encontrado.getNombre());
-            } else {
-                mostrarError("RUT no registrado. Complete el campo nombre y correo para crearlo al guardar.");
-            }
-        } catch (PersistenciaException e) {
-            mostrarAlertaBD("Error en la bsqueda", e.getMessage());
-        }
     }
 
 
