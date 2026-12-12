@@ -52,6 +52,15 @@ public class MainController {
         this.repositorio = repositorio;
         refrescarVista();
     }
+    private void filtrarTabla(String texto) {
+        String buscado = texto == null ? "" : texto.trim().toLowerCase();
+        listaFiltrada.setPredicate(t -> buscado.isEmpty()
+                || t.getCodigo().toLowerCase().contains(buscado)
+                || t.getDescripcion().toLowerCase().contains(buscado)
+                || t.getTipo().toLowerCase().contains(buscado)
+                || t.getCliente().getNombre().toLowerCase().contains(buscado)
+                || t.getCliente().getRut().toLowerCase().contains(buscado));
+    }
 
     @FXML
     private void onGuardar() {
