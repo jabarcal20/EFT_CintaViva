@@ -59,22 +59,31 @@ public class MainController {
                 throw new ValidacionException("tipo", "Debes elegir el tipo de trabajo.");
             }
             Cliente cliente = new Cliente(txtRut.getText(), txtNombre.getText(), txtCorreo.getText());
-            int tarifa = Integer.parseInt(txtTarifa.getText().trim());
-            int cantidad = Integer.parseInt(txtCantidad.getText().trim());
+            int tarifa = parsearEntero(txtTarifa.getText(), "La tarifa base debe ser un número entero.");
+            int cantidad = parsearEntero(txtCantidad.getText(), "Los minutos o la cantidad de fotos deben ser un número entero.");
             EstadoDigitalizacion estado = EstadoDigitalizacion.inicial();
 
+            TrabajoDigitalizacion trabajo;
             if ("VIDEO".equals(cmbTipo.getValue())) {
-                lista.add(new DigitalizacionVideo(txtCodigo.getText(), txtDescripcion.getText(),
-                        tarifa, estado, cliente, cmbDetalle.getValue(), cantidad));
+                trabajo = new DigitalizacionVideo(txtCodigo.getText(), txtDescripcion.getText(),
+                        tarifa, estado, cliente, cmbDetalle.getValue(), cantidad);
             } else {
-                lista.add(new EscaneoFotografico(txtCodigo.getText(), txtDescripcion.getText(),
-                        tarifa, estado, cliente, cmbDetalle.getValue(), cantidad));
+                trabajo = new EscaneoFotografico(txtCodigo.getText(), txtDescripcion.getText(),
+                        tarifa, estado, cliente, cmbDetalle.getValue(), cantidad);
             }
-            lblMensaje.setText("Guardado");
+
+            if (repositorio.buscarClientePorRut(cliente.getRut()) == null) {
+                repositorio.registrarCliente(cliente);
+            }
+            repositorio.registrarTrabajo(trabajo);
+
+            refrescarVista();
+            limpiarCamposTrabajo();
+            mostrarExito("Trabajo " + trabajo.getCodigo() + " guardado correctamente.");
         } catch (ValidacionException e) {
-            lblMensaje.setText(e.getMessage());
-        } catch (NumberFormatException e) {
-            lblMensaje.setText("La tarifa y la cantidad deben ser números.");
+            mostrarError(e.getMessage());
+        } catch (PersistenciaException e) {
+            mostrarAlertaBD("Error al guardar", e.getMessage());
         }
     }
     @FXML
