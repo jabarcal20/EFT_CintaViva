@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
@@ -11,21 +12,43 @@
     <Label styleClass="titulo" text="CintaViva - Digitalización"/>
 
     <HBox spacing="12">
-        <Label fx:id="lblTotalTrabajos" text="Trabajos: 0" />
-        <Label fx:id="lblCupoVideos" text="Videos activos: 0/10" />
-        <Label fx:id="lblCupoEscaneos" text="Escaneos activos: 0/15" />
-        <Label fx:id="lblTotalIngresos" text="Total CLP: $0" />
+        <Label fx:id="lblTotalTrabajos" styleClass="indicador" text="Trabajos: 0"/>
+        <Label fx:id="lblCupoVideos" styleClass="indicador" text="Videos activos: 0/10"/>
+        <Label fx:id="lblCupoEscaneos" styleClass="indicador" text="Escaneos activos: 0/15"/>
+        <Label fx:id="lblTotalIngresos" styleClass="indicador" text="Total CLP: $0"/>
     </HBox>
 
-    <TextField fx:id="txtCodigo" promptText="Código (DIG-0001)" />
-    <TextField fx:id="txtDescripcion" promptText="Descripción" />
-    <TextField fx:id="txtTarifa" promptText="Tarifa base" />
-    <TextField fx:id="txtRut" promptText="RUT (12345678-9)" />
-    <TextField fx:id="txtNombre" promptText="Nombre cliente" />
-    <TextField fx:id="txtCorreo" promptText="Correo" />
-    <ComboBox fx:id="cmbTipo" promptText="Tipo" />
-    <ComboBox fx:id="cmbDetalle" promptText="Formato / Soporte" />
-    <TextField fx:id="txtCantidad" promptText="Minutos o cantidad de fotos" />
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="110"/>
+            <ColumnConstraints hgrow="ALWAYS" minWidth="180"/>
+            <ColumnConstraints minWidth="110"/>
+            <ColumnConstraints hgrow="ALWAYS" minWidth="180"/>
+        </columnConstraints>
+
+        <Label text="Código" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="DIG-0001" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Descripción" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtDescripcion" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+        <Label text="Tarifa base" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtTarifa" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Tipo de trabajo" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+        <Label text="Formato / Soporte" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="cmbDetalle" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Minutos / Fotos" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtCantidad" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+        <Label text="RUT cliente" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="txtRut" promptText="12345678-9" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <Label text="Nombre cliente" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+        <TextField fx:id="txtNombre" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+
+        <Label text="Correo cliente" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <TextField fx:id="txtCorreo" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
 
     <HBox spacing="8">
         <Button onAction="#onGuardar" text="Guardar"/>
@@ -36,17 +59,17 @@
         <Button onAction="#onEliminar" styleClass="boton-peligro" text="Eliminar"/>
     </HBox>
 
-    <Label fx:id="lblMensaje" />
-
-    <TableView fx:id="tabla" prefHeight="360.0" prefWidth="824.0" VBox.vgrow="ALWAYS">
+    <Label fx:id="lblMensaje" wrapText="true"/>
+    <TextField fx:id="txtBuscar" promptText="Buscar por código, cliente, RUT, descripción o tipo..."/>
+    <TableView fx:id="tabla" prefHeight="360.0" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="colCodigo" text="Código" />
-            <TableColumn fx:id="colTipo" text="Tipo" />
-            <TableColumn fx:id="colCliente" text="Cliente" />
-            <TableColumn fx:id="colDetalle" text="Detalle" />
-            <TableColumn fx:id="colPeso" text="Peso Est." />
-            <TableColumn fx:id="colPrecio" text="Precio final" />
-            <TableColumn fx:id="colEstado" text="Estado" />
+            <TableColumn fx:id="colCodigo" prefWidth="90" text="Código"/>
+            <TableColumn fx:id="colTipo" prefWidth="170" text="Tipo"/>
+            <TableColumn fx:id="colCliente" prefWidth="170" text="Cliente"/>
+            <TableColumn fx:id="colDetalle" prefWidth="140" text="Detalle"/>
+            <TableColumn fx:id="colPeso" prefWidth="90" text="Peso Est."/>
+            <TableColumn fx:id="colPrecio" prefWidth="100" text="Precio final"/>
+            <TableColumn fx:id="colEstado" prefWidth="130" text="Estado"/>
         </columns>
     </TableView>
 </VBox>
