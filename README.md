@@ -32,5 +32,5 @@ El sistema está pensado para administrar los pedidos de **CintaViva**, un talle
 5. Ejecutar la clase `Launcher.java`.
 
 ## Declaracion de material complementario
-Se utilizaron proyectos compartidos por el profesor y proyectos trabajados durante el semestre como guía y referencia. (PatagoniaTrails, PataVerde y Fonda_EFT)
-Se utilizaron los videos compartidos por el profesor mediante youtube @DonKiwiKawaii
+Se utilizaron proyectos compartidos por el profesor y proyectos trabajados durante el semestre como guía y referencia. (PatagoniaTrails, PataVerde y Fonda_EFT).  
+Se utilizaron los videos compartidos por el profesor mediante youtube @DonKiwiKawaii .
