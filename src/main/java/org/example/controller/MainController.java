@@ -43,7 +43,8 @@ public class MainController {
         colCodigo.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getCodigo()));
         colTipo.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getTipo()));
         colPrecio.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>("$" + c.getValue().calcularPrecio()));
-        tabla.setItems(lista);
+        tabla.setItems(listaFiltrada);
+        txtBuscar.textProperty().addListener((obs, antes, texto) -> filtrarTabla(texto));
         configurarColumnasOpcionales();
     }
 
